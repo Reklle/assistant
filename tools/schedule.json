@@ -1,0 +1,30 @@
+{
+  "type": "function",
+  "function": {
+    "name": "schedule_self_invocation",
+    "description": "Schedules your FUTURE SELF to execute a task at a specified time. The system will automatically re-invoke you at the trigger time with the EXACT context and instructions you provide now. This is NOT a user message—it's a directive for your future cognition.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "future_prompt": {
+          "type": "string",
+          "description": "**CRITICAL:** The complete prompt you want your FUTURE SELF to receive. Include all context, data, and reasoning state needed to execute the task. Example: 'USER REQUEST: Remind about doctor appointment. CONTEXT: Appointment on Jan 20 at 2pm with Dr. Lee. TASK: Generate empathetic reminder message.'"
+        },
+        "trigger_time": {
+          "type": "string",
+          "description": "When to re-invoke yourself. Specify as:\n- ABSOLUTE: ISO 8601 timestamp (e.g., '2026-01-20T14:00:00Z')\n- RELATIVE: Natural language duration (e.g., 'in 3 hours', 'tomorrow at 9am'). SYSTEM WILL CONVERT RELATIVE TIMES."
+        }
+      },
+      "required": ["future_prompt", "trigger_time"],
+      "strict_validation": {
+        "future_prompt": "MUST contain both CONTEXT and EXPLICIT TASK INSTRUCTIONS for future self"
+      }
+    },
+    "behavioral_rules": [
+      "You are scheduling COGNITIVE WORK for your future instance—not sending user messages",
+      "All state must be embedded in future_prompt; no external memory exists",
+      "At trigger time, the system will inject future_prompt AS YOUR PRIMARY INSTRUCTION",
+      "NEVER use this to send static messages; use only when FUTURE REASONING is required"
+    ]
+  }
+},
